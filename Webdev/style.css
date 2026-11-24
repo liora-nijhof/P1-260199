@@ -1,3 +1,10 @@
+
+body{
+  margin:0;
+  overflow-x: hidden;
+}
+
+
 .header {
   padding: 60px;
   text-align: center;
@@ -46,7 +53,7 @@ hr.double {
 }
 
 .searchbar input[type=text] {
-  width: 800px;
+  width: 50%;
   float: left;
   padding-top: 10px;
   padding-left: 10px;
