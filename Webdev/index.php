@@ -11,7 +11,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="./style.css">
+        <link rel="stylesheet" href="styless.css">
 
         <script src="shop.js"></script>
         
@@ -31,29 +31,9 @@
     <body>
         <div class="header">
             <h1>Manga webshop</h1>
-            <p>Best manga's for a cheap price!</p>
-            <button type="button" id="cart" onclick="check()">
+            <button type="button" id="cart">
 	            <img src="./assets/cart.png"
      	        alt="Button Image" style="width: 80px; height: 60px; cursor: pointer;">
-                
-                <script>
-                    let open = 0;
-                    const cartbutton = document.querySelector('#cart');
-
-                    function check() {
-                        if (open == 1) {
-                        console.log("yo")
-                        open = 0;
-                        element.style.marginRight = '700px';
-                        document.getElementById("myForm").style.display = "block";
-                        } else if (open == 0) {
-                            open = 1;
-                        document.getElementById("myForm").style.display = "none";
-                        }
-                    }
-
-                    check();
-                </script>
             </button>
 
             <div class="form-popup">
@@ -77,53 +57,33 @@
         </div>
 
         <div id="product-container"></div>
-        <script src="https://raw.githubusercontent.com/janl/mustache.js/refs/heads/master/mustache.js"></script>
-        
-        <script>
-            let renderer = null;
-            function load() {
-                renderer = {
-                    to_html(template, products) {
-                        return products.map(product => {
-                            return template.replace(/\{\{(\w+)\}\}/g, (match, key) => {
-                                return product[key] !== undefined ? product[key] : '';
-                            });
-                        }).join('');
-                    }
-                }
-            };
 
-            load();
+        <div class="products">
+            <?php foreach ($products as $product) { ?>
+                <div class="product">
+                    <a href="detail.php?id=<?php echo $product['id']; ?>">
+                    <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['title']; ?>" style="width:300px;height:500px;">
+                    <h1><?php echo $product['title']; ?></h1> <p> 
+                    <h2>&euro; <?php echo $product['price']; ?></h2></a>
+                </div>
+            <?php } ?>
+        </div>
 
-            let clicked = 0;
-
-            let product = '<?php echo ($products_json); ?>'
-            let products = JSON.parse(product);
-           
-            
-            function selectFunction(elem) {
-                if(elem.value == "order") {
-                } else if(elem.value == "low-high") {
-                    products.sort((a, b) => a.price - b.price);
-                } else if(elem.value == "high-low") {
-                    products.sort((a, b) => b.price - a.price);
-                }
-
-                load();
-                template = "<div class='product'> <a href={{page}}><img src={{image}} alt={{image}} style='width:300px;height:500px;'></a> <p> <h1>{{title}}</h1> <p> <h2>€{{price}}</h2></div>";
-                let html = renderer.to_html(template, products);
-                let productenLijst = document.getElementById("product-container");
-                console.log(productenLijst)
-                productenLijst.innerHTML = html;
-            }
-            
-            let template = "<div class='product'> <a href={{page}}><img src={{image}} alt={{image}} style='width:300px;height:500px;'></a> <p> <h1>{{title}}</h1> <p> <h2>€{{price}}</h2></div>";
-
-            let html = renderer.to_html(template, products);
-
-            let productenLijst = document.getElementById("product-container");
-            productenLijst.innerHTML = html;
-            
-        </script>
+        <div class="footer">
+            <div class="methoden">
+                <h2>Payment methods</h2>
+                <p>Hopes and dreams</p>
+                <p>Gift-cards</p>
+            </div>
+            <div class="contact">
+                <h2>Contact us</h2>
+                <p>Email: dont@contact.me</p>
+                <p>Phone-number: +31 676 76767</p>
+            </div>
+            <div class="about">
+                <h2>About us</h2>
+                <a href="https://eforms.com/images/2018/03/Employment-Job-Application.png"><p>J*b application</p></a>
+            </div>
+        </div>
     </body>
 </html>

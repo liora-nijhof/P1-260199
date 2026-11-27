@@ -1,3 +1,10 @@
+<?php 
+    include "includes/db.php";
+    $products = $pdo->query("SELECT * FROM products WHERE id = $_GET['id']")->fetchAll();
+
+    $products_json = json_encode($products);
+?>
+
 <!DOCTYPE html>
 
 <html lang="en">
@@ -43,20 +50,20 @@
         </style>
     </head>
     <body> 
-        <a href="../index.html" style="text-decoration: none;">
+        <a href="../index.php" style="text-decoration: none;">
             <div class="headeritem">
                 <h1>Manga webshop</h1>
             </div>
         </a>
         <div class="itemframe">
-            <img src="../assets/fullmetal/fmavol3.jpe" style="height:700px;width:500px;">
+            <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['title']; ?>" style="height:700px;width:500px;">
         </div>
         <div class="itemtitle">
-            <h1>Full Metal Alchemist Volume 03</h1>
+            <h1><?php echo $product['title']; ?></h1>
             <br>
             <br>
             <p>Prijs is inclusief btw</p>
-            <h2>€10.55</h2>
+            <h2>&euro; <?php echo $product['price']; ?></h2>
         </div>
 
         <button class="button">Put in cart</button>
