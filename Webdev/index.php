@@ -11,41 +11,28 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" href="styless.css">
+        <link rel="stylesheet" href="styles.css?<?php echo time() ?>">
 
         <script src="shop.js"></script>
         
         <title>manga_webshop</title>
-
-        <style>
-            .rectangle {
-                margin-top: -450px;
-                height: 13650px;
-                width: 850px;
-                background-color: #ffffff;
-                top: 0;
-                position: sticky;
-            }
-        </style>
     </head>
     <body>
         <div class="header">
             <h1>Manga webshop</h1>
-            <button type="button" id="cart">
-	            <img src="./assets/cart.png"
-     	        alt="Button Image" style="width: 80px; height: 60px; cursor: pointer;">
-            </button>
-
-            <div class="form-popup">
-                <div class="rectangle" style="display:none;" id="myForm"></div>
-            </div>
         </div>
+
+        <button type="button" class="cart" onclick="location.href='cart.php'">
+	        <img src="./assets/cart.png" alt="Button Image" style="width: 80px; height: 60px; cursor: pointer;">
+        </button>
+        
         <hr class="double">
+        
         <div class="searchbar">
             <input type="text" placeholder="Search...">
         </div>
         <div class="sort-select">
-            <select id="sort-select" onchange="selectFunction(this)">
+            <select id="sort-select">
                 <button>
                     <selectedcontent></selectedcontent>
                 </button>

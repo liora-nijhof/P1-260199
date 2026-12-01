@@ -1,8 +1,8 @@
 <?php 
     include "includes/db.php";
-    $products = $pdo->query("SELECT * FROM products WHERE id = $_GET['id']")->fetchAll();
-
-    $products_json = json_encode($products);
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = :id");
+    $stmt->execute(['id' => $_GET['id']]);
+    $product = $stmt->fetch();
 ?>
 
 <!DOCTYPE html>
@@ -12,7 +12,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" href="../style.css">
+        <link rel="stylesheet" href="../styles.css?<?php echo time() ?>">
 
         <style>
             .button {
@@ -50,11 +50,14 @@
         </style>
     </head>
     <body> 
-        <a href="../index.php" style="text-decoration: none;">
+        <a href="../index.php">
             <div class="headeritem">
                 <h1>Manga webshop</h1>
             </div>
         </a>
+        <button type="button" class="cart" onclick="location.href='cart.php'">
+	        <img src="./assets/cart.png" alt="Button Image" style="width: 80px; height: 60px; cursor: pointer;">
+        </button>
         <div class="itemframe">
             <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['title']; ?>" style="height:700px;width:500px;">
         </div>
@@ -71,7 +74,7 @@
         <button class="button2">Buy now</button>
 
         <div class="itemdesc">
-            <p>In an alchemical ritual gone wrong, Edward Elric lost his arm and his leg, and his brother Alphonse became nothing but a soul in a suit of armor. Equipped with mechanical "auto-mail" limbs, Edward becomes a state alchemist, seeking the one thing that can restore his and his brother's bodies...the legendary Philosopher's Stone.</p>
+            <p><?php echo $product['describtion']; ?></p>
         </div>
     </body>
 </html>
