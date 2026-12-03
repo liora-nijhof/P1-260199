@@ -1,12 +1,25 @@
+<?php 
+    include "includes/db.php";
+    $id = $_GET['id'] ?? 0;
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+    $stmt->execute(['id']);
+    $product = $stmt->fetch();
+    var_dump($product);
+?>
+
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./bestel.css">
+    <link rel="stylesheet" href="styles.css?<?php echo time() ?>">
+
     <title>bestellen</title>
 </head>
 <body>
+    <h2>Place order for: <?php echo $product['title']; ?></h2>
+
     <div class="veld">
         <label for="voornaam">Voornaam</label>
         <input type="text" id="voornaam" name="voornaam" required>

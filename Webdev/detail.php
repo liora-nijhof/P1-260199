@@ -71,10 +71,12 @@
 
         <button class="button">Put in cart</button>
 
-        <button class="button2">Buy now</button>
+        <button class="button2" onclick="location.href='bestellen.php?id=<?php echo$product['id']; ?>'">Buy now</button>
 
         <div class="itemdesc">
             <p><?php echo $product['describtion']; ?></p>
         </div>
+
+        <input type="hidden" name="product_id" value="<?php echo$product['id']; ?>">
     </body>
 </html>
