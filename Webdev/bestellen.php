@@ -1,10 +1,9 @@
 <?php 
     include "includes/db.php";
     $id = $_GET['id'] ?? 0;
-    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
-    $stmt->execute(['id']);
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE id = :id");
+    $stmt->execute(['id' => $id]);
     $product = $stmt->fetch();
-    var_dump($product);
 ?>
 
 <!DOCTYPE html>

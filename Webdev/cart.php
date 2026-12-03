@@ -1,3 +1,17 @@
+<?php 
+    $ids = $_COOKIE['products'] ?? '0,';
+    if (isset($_GET['id'])) {
+        setcookie('products', $ids . $_GET['id'] . ',');
+        $_COOKIE['products'] = $ids . $_GET['id'] . ',';
+    }
+    $ids = $_COOKIE['products'] ?? '0,';
+    include "includes/db.php";
+    $ids = rtrim($ids, ',');
+    $stmt = $pdo->prepare("SELECT * FROM products WHERE id IN ($ids)");
+    $stmt->execute();
+    $products = $stmt->fetchAll();
+?>
+
 <!DOCTYPE html>
 
 <html lang="en">
@@ -32,7 +46,14 @@
 
         <h1 id="carttitle">Shopping cart</h1>
 
-        <!-- product stuff -->
+        <?php foreach ($products as $product) { ?>
+            <div class="product">
+                <a href="detail.php?id=<?php echo $product['id']; ?>">
+                <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['title']; ?>" style="width:300px;height:500px;">
+                <h1><?php echo $product['title']; ?></h1> <p> 
+                <h2>&euro; <?php echo $product['price']; ?></h2></a>
+            </div>
+        <?php } ?>
 
         <button onclick="location.href='bestellen.php'" class="pay">Pay</button>
     </body>

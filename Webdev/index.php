@@ -1,7 +1,16 @@
 <?php 
     include "includes/db.php";
-    $products = $pdo->query("SELECT * FROM products")->fetchAll();
-
+    $sort = $_GET['sort-select'] ?? 'title';
+    if ($sort == 'low-high') {
+        $order = "price ASC";
+    } elseif ($sort == 'high-low') {
+        $order = "price DESC";
+    } else {
+        $order = "title";
+    } 
+    $stmt = $pdo->prepare("SELECT * FROM products ORDER BY $order");
+    $stmt->execute();
+    $products = $stmt->fetchAll();
     $products_json = json_encode($products);
 ?>
 
@@ -12,8 +21,6 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="styles.css?<?php echo time() ?>">
-
-        <script src="shop.js"></script>
         
         <title>manga_webshop</title>
     </head>
@@ -31,17 +38,13 @@
         <div class="searchbar">
             <input type="text" placeholder="Search...">
         </div>
-        <div class="sort-select">
-            <select id="sort-select">
-                <button>
-                    <selectedcontent></selectedcontent>
-                </button>
-
+        <form action="" method="GET">
+            <select name="sort-select" onchange="javascript:this.form.submit()">
                 <option value="order">In order</option>
-                <option value="low-high">Price low-high</option>
-                <option value="high-low">Price high-low</option>
+                <option value="low-high" <?php echo ($_GET['sort-select'] == 'low-high') ? "selected" : ''; ?>>Price low-high</option>
+                <option value="high-low" <?php echo ($_GET['sort-select'] == 'high-low') ? "selected" : ''; ?>>Price high-low</option>
             </select>
-        </div>
+        </form>
 
         <div id="product-container"></div>
 

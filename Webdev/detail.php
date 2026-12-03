@@ -69,7 +69,7 @@
             <h2>&euro; <?php echo $product['price']; ?></h2>
         </div>
 
-        <button class="button">Put in cart</button>
+        <button class="button" onclick="location.href='cart.php?id=<?php echo$product['id']; ?>'">Put in cart</button>
 
         <button class="button2" onclick="location.href='bestellen.php?id=<?php echo$product['id']; ?>'">Buy now</button>
 
