@@ -39,11 +39,13 @@
             <input type="text" placeholder="Search...">
         </div>
         <form action="" method="GET">
+            <div class="selecter">
             <select name="sort-select" onchange="javascript:this.form.submit()">
                 <option value="order">In order</option>
                 <option value="low-high" <?php echo ($_GET['sort-select'] == 'low-high') ? "selected" : ''; ?>>Price low-high</option>
                 <option value="high-low" <?php echo ($_GET['sort-select'] == 'high-low') ? "selected" : ''; ?>>Price high-low</option>
             </select>
+            </div>
         </form>
 
         <div id="product-container"></div>

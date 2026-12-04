@@ -28,14 +28,15 @@
             border-radius: 4px;
             background-color: #adadad;
             color: black;
-            padding: 10px 200px;
+            padding: 10px 400px;
             text-align: center;
             text-decoration: none;
             display: flex;
             font-size: 40px;
             cursor: pointer;
             transition-duration: 0.4s;
-            margin-left: 36.5%;
+            margin-top: 80px;
+            margin-bottom: 80px;
             }
 
             .pay:hover {box-shadow:0 8px 16px 0 rgba(0,0,0,0.6)}
@@ -47,14 +48,24 @@
         <h1 id="carttitle">Shopping cart</h1>
 
         <?php foreach ($products as $product) { ?>
-            <div class="product">
+            <div class="cart-product">
                 <a href="detail.php?id=<?php echo $product['id']; ?>">
-                <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['title']; ?>" style="width:300px;height:500px;">
-                <h1><?php echo $product['title']; ?></h1> <p> 
-                <h2>&euro; <?php echo $product['price']; ?></h2></a>
+                <img src="<?php echo $product['image']; ?>" alt="<?php echo $product['title']; ?>" style="width:200px;height:300px;">
+                <div class="text-cart">
+                    <h1><?php echo $product['title']; ?></h1>
+                    <h2><?php echo $product['describtion']; ?></h2>
+                </div>
+                <div class="price-cart">
+                    <h2>&euro; <?php echo $product['price']; ?></h2></a>
+                </div>
+                <div class="remove">
+                    <h2>Remove from cart</h2>
+                </div>
             </div>
         <?php } ?>
 
-        <button onclick="location.href='bestellen.php'" class="pay">Pay</button>
+        <div class="container">
+            <button onclick="location.href='bestellen.php'" class="pay">Pay</button>
+        </div>
     </body>
 </html>

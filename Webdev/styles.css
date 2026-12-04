@@ -88,7 +88,7 @@ color: black;
   align-items: right;
 }
 
-select,
+.selecter,
 ::picker(select) {
     appearance: base-select;
 }
@@ -98,7 +98,7 @@ option::checkmark {
     font-size: 1.5rem;
 }
 
-select {
+.selecter {
   font-family: Arial, Helvetica, sans-serif;
   float: right;
   padding-top: 10px;
@@ -115,7 +115,7 @@ select {
   background: white;
 }
 
-select::picker-icon {
+.selecter::picker-icon {
   color: #000000bd;
   transition: 0.4s rotate;
 }
@@ -139,7 +139,6 @@ select::picker-icon {
   text-decoration:none;
   color:black;
 }
-
 
 .product:hover {
   box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
@@ -255,4 +254,140 @@ select::picker-icon {
   margin-top: 80px;
   text-align: center;
   font-size: 70px;
+}
+
+.cart-product {
+  width: 1200px;
+  height: 317px;
+  background: white;
+  object-fit: cover;
+  border: 5px solid rgb(123, 123, 123);
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 15px;
+  padding-right: 50px;
+  padding-left: 25px;
+  display: block;
+  transition-duration: 0.4s;
+}
+
+.text-cart {
+  text-decoration:none;
+  color:black;
+  margin-left: 300px;
+  margin-top: -310px;
+  font-size: 15px;
+  width:500px;
+}
+
+.text-cart h1 {
+  color: black;
+  text-decoration: none;
+  font-size: 40px;
+  float: left;
+}
+
+.text-cart h2 {
+  color: grey;
+  text-decoration: none;
+  font-size: 20px;
+  min-width: 0px;
+  min-height: 0px;
+  max-height: 100px;
+  max-width: 600px;
+  overflow: hidden;
+  white-space: normal;
+  text-overflow: ellipsis;
+  float: left;
+}
+
+.cart-product:hover {
+  box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
+}
+
+.price-cart {
+  float: right;
+  font-size: 30px;
+  color: black;
+  text-decoration: none;
+  margin-top: -120px;
+}
+
+.remove {
+  float: right;
+  margin-top: 100px;
+  margin-right: -120px;
+  text-decoration:underline;
+  text-decoration-color: #c90000;
+  color: #c90000;
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+}
+
+.order-title {
+  font-size: 20px;
+  margin-bottom: 100px;
+}
+
+.veld {
+  margin-top: 25px;
+  margin-bottom: 25px; 
+  font-size: 30px;
+  padding-top:25px;
+  padding-bottom:25px;
+  background: white;
+  object-fit: cover;
+  border: 5px solid rgb(65, 65, 65);
+  margin-top: 20px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-top: 15px;
+  padding-right: 50px;
+  padding-left: 25px;
+  display: block;
+  transition-duration: 0.4s;
+}
+
+#voornaam{
+  font-size: 20px;
+}
+
+#achternaam{
+  font-size: 20px;
+}
+
+#email{
+  font-size: 20px;
+}
+
+#total{
+  font-size:40px;
+  text-align:center;
+}
+
+.knop{
+  border: none;
+  border-radius: 4px;
+  background-color: rgb(65, 65, 65);
+  border: 5px solid rgb(65, 65, 65);
+  color: rgb(255, 255, 255);
+  padding: 20px 400px;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  font-size: 40px;
+  cursor: pointer;
+  transition-duration: 0.4s;
+  margin-top: 80px;
+  margin-bottom: 80px;
+}
+
+.knop:hover {
+  box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
 }
